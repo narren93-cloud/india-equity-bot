@@ -959,3 +959,20 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ---------------------------------------------------------------- fail loudly if Telegram refuses a message
+import atexit, sys
+_send_v1 = send
+_send_failures = []
+def send(text, link=""):
+    ok = _send_v1(text, link)
+    if not ok:
+        _send_failures.append(1)
+    return ok
+
+def _fail_if_telegram_failed():
+    if _send_failures:
+        print("TELEGRAM SENDING FAILED: marking this run as failed so GitHub warns you")
+        sys.stdout.flush()
+        os._exit(1)
+atexit.register(_fail_if_telegram_failed)
