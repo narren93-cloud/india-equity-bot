@@ -1,0 +1,32 @@
+name: Equity Backtest
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Sessions to test (about 250 per year)"
+        default: "500"
+      cost_pct:
+        description: "Round-trip cost in percent of price (brokerage, tax, slippage)"
+        default: "0.10"
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python equity_backtest.py
+        env:
+          BACKTEST_DAYS: ${{ inputs.days }}
+          COST_PCT: ${{ inputs.cost_pct }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.EQUITY_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.EQUITY_CHAT_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: equity-backtest
+          path: |
+            equity_backtest_trades.csv
+            equity_backtest_summary.txt
