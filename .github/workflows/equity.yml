@@ -1,0 +1,30 @@
+name: Equity Screener
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 3 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: equity-screener
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python equity_screener.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.EQUITY_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.EQUITY_CHAT_ID }}
+      - name: Save trade log
+        run: |
+          git config user.name "equity-bot"
+          git config user.email "equity-bot@users.noreply.github.com"
+          git add equity_trade_log.csv
+          git diff --cached --quiet || git commit -m "Update equity trade log"
+          git push
