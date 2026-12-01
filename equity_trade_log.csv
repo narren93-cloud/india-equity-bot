@@ -1,0 +1,11 @@
+id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fill,exit_date,exit,result,r,t1_hit,held,last_date,last_close
+2026-11-30|intraday|LUPIN,2026-11-30,intraday,LUPIN,Healthcare,B,Approval | Medium: Lupin shares soar over 5% on securing US ,2129.03,2106.25,2174.58,,2111.0,pending,,,,,,,0,0,,
+2026-11-30|intraday|PHOENIXLTD,2026-11-30,intraday,PHOENIXLTD,Realty,B,No fresh news | technical + sector,2333.93,2298.17,2405.46,,2331.6,pending,,,,,,,0,0,,
+2026-11-30|intraday|HAL,2026-11-30,intraday,HAL,Cap Goods,B,No fresh news | technical + sector,5311.31,5243.68,5446.56,,5274.2,pending,,,,,,,0,0,,
+2026-11-30|intraday|SUPREMEIND,2026-11-30,intraday,SUPREMEIND,Cap Goods,B,No fresh news | technical + sector,3351.65,3305.21,3444.52,,3348.3,pending,,,,,,,0,0,,
+2026-11-30|intraday|BDL,2026-11-30,intraday,BDL,Cap Goods,B,No fresh news | technical + sector,1130.13,1111.94,1166.51,,1119.55,pending,,,,,,,0,0,,
+2026-11-30|swing|TECHM,2026-11-30,swing,TECHM,IT,A,Bonus | Medium: Tech Mahindra share price declines over 50% ,951.45,899.22,1055.91,1108.14,950.5,pending,,,,,,,0,0,,
+2026-11-30|swing|UNITDSPR,2026-11-30,swing,UNITDSPR,FMCG,B,No fresh news | technical + sector,1496.5,1457.6,1574.29,1613.18,1475.0,pending,,,,,,,0,0,,
+2026-11-30|swing|MANKIND,2026-11-30,swing,MANKIND,Healthcare,B,No fresh news | technical + sector,2745.34,2619.36,2997.31,3123.29,2730.0,pending,,,,,,,0,0,,
+2026-11-30|swing|HINDUNILVR,2026-11-30,swing,HINDUNILVR,FMCG,B,No fresh news | technical + sector,2192.29,2092.78,2391.31,2490.83,2146.7,pending,,,,,,,0,0,,
+2026-11-30|swing|PHOENIXLTD,2026-11-30,swing,PHOENIXLTD,Realty,B,No fresh news | technical + sector,2333.93,2211.7,2578.4,2700.63,2331.6,pending,,,,,,,0,0,,
