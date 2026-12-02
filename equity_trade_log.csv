@@ -17,3 +17,4 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-12-01|swing|BEL,2026-12-01,swing,BEL,Cap Goods,B,No fresh news | technical + sector,422.42,404.74,457.78,475.45,419.55,pending,,,,,,,0,0,,
 2026-12-01|swing|AUROPHARMA,2026-12-01,swing,AUROPHARMA,Healthcare,B,No fresh news | technical + sector,1854.05,1787.9,1986.36,2052.51,1852.1,pending,,,,,,,0,0,,
 2026-12-01|swing|VBL,2026-12-01,swing,VBL,FMCG,B,No fresh news | technical + sector,435.43,422.05,462.21,475.59,432.1,pending,,,,,,,0,0,,
+2026-12-01|intraday|GLENMARK,2026-12-01,intraday,GLENMARK,Healthcare,B,Upgrade | Medium: Credit Rating- Revision. Crisil Ratings ha,2928.93,2888.8,3009.17,,2915.0,pending,,,,,,,0,0,,
