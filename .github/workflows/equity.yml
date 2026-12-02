@@ -1,8 +1,6 @@
 name: Equity Screener
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "20 3 * * 1-5"
 permissions:
   contents: write
 concurrency:
