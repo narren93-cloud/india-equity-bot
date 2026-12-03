@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-VERSION = "v3.2"
+VERSION = "v3.3"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 
@@ -655,8 +655,10 @@ def tag_items(raw, mt, universe):
             continue
         direction, ty, st, trig = c
         if found and len(found) == 2 and ty in ("Upgrade", "Downgrade"):
-            # "HSBC downgrades Tata Steel": the stock closest to the rating verb, on either side, is the subject
-            sym = min(found, key=lambda k: abs(found[k] - trig))
+            # "HSBC downgrades Tata Steel": a stock right after the rating verb is the one rated; otherwise the
+            # first stock named is the subject ("Tata Steel's deal prompts HSBC to downgrade")
+            after = {k: v for k, v in found.items() if 0 < v - trig <= 30}
+            sym = min(after, key=after.get) if after else min(found, key=found.get)
         elif found and (len(found) == 2 or (ty == "Order" and direction == "pos")):
             # the stock named just before the trigger phrase is the subject of the news
             before = {k: v for k, v in found.items() if v <= trig}
