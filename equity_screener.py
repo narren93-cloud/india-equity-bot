@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-VERSION = "v3.0"
+VERSION = "v3.2"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 
@@ -642,7 +642,7 @@ def tag_items(raw, mt, universe):
         elif it["src"] == "BSE":
             sym = match_bse(it.get("name", ""), mt) or match_stock(it.get("name", ""), mt)
         else:
-            if ROUNDUP.search(it["text"]):
+            if ROUNDUP.search(it["text"]) or "?" in it["text"]:  # a question is speculation, not news
                 continue
             found = match_all(it["text"], mt)
             if not found or len(found) > 2:
@@ -654,7 +654,10 @@ def tag_items(raw, mt, universe):
         if not c:
             continue
         direction, ty, st, trig = c
-        if found and (len(found) == 2 or (ty == "Order" and direction == "pos")):
+        if found and len(found) == 2 and ty in ("Upgrade", "Downgrade"):
+            # "HSBC downgrades Tata Steel": the stock closest to the rating verb, on either side, is the subject
+            sym = min(found, key=lambda k: abs(found[k] - trig))
+        elif found and (len(found) == 2 or (ty == "Order" and direction == "pos")):
             # the stock named just before the trigger phrase is the subject of the news
             before = {k: v for k, v in found.items() if v <= trig}
             if before:
@@ -795,7 +798,7 @@ def build(universe, data, idx, items, last_date, skip_intraday=(), skip_swing=()
     for sym, sec, d, x in stocks:
         if sym in neg:
             n = sorted(neg[sym], key=lambda i: -i["when"].timestamp())[0]
-            avoid.append((sym, n["type"], n["text"]))
+            avoid.append((sym, n["type"], n["text"], n["when"]))
             continue
         sc, sc5 = sectors["chg"].get(sec), sectors["chg5"].get(sec)
         s_ok = sc is not None and sc >= n_chg
@@ -1010,12 +1013,13 @@ def news_message(p):
             t = html.escape(r["text"][:140])
             if r["link"]:
                 t = '<a href="%s">%s</a>' % (html.escape(r["link"], quote=True), t)
-            L.append("\u2022 <b>%s</b> [%s | %s | %s] %s" % (r["sym"], r["type"], r["strength"], r["src"], t))
+            L.append("\u2022 <b>%s</b> [%s | %s | %s | %s] %s" % (
+                r["sym"], r["type"], r["strength"], r["src"], r["when"].strftime("%d %b"), t))
     if p["avoid"]:
         L.append("")
         L.append("<b>Avoid (check the headline):</b>")
         for a in p["avoid"]:
-            L.append("\u2022 <b>%s</b> [%s] %s" % (a[0], a[1], html.escape(a[2][:110])))
+            L.append("\u2022 <b>%s</b> [%s | %s] %s" % (a[0], a[1], a[3].strftime("%d %b"), html.escape(a[2][:110])))
     msgs, cur = [], ""
     for line in L:
         if cur and len(cur) + len(line) + 1 > 3500:
@@ -1032,6 +1036,7 @@ TRADE_LOG = os.environ.get("EQUITY_TRADE_LOG", "equity_trade_log.csv")
 INTRADAY_COOLDOWN_DAYS = 3   # a stock picked for intraday within this many calendar days is not listed again
 SWING_TRIGGER_SESSIONS = 5   # a swing entry must trigger within this many sessions, or it expires
 SWING_MAX_HOLD = 15          # sessions to hold after entry; then closed at that day's close
+MAX_GAP_RISK = 1.0           # a stock that opens more than this many risks above the entry is not chased
 LOG_COLS = ["id", "pick_date", "kind", "sym", "sec", "conv", "trig", "entry", "sl", "t1", "t2",
             "ref_close", "status", "fill_date", "fill", "exit_date", "exit", "result", "r",
             "t1_hit", "held", "last_date", "last_close"]
@@ -1080,6 +1085,7 @@ def simulate(tr, bars, k=1.0):
 
     Assumptions (daily bars cannot show the order of events inside a day):
     - entry is a buy-stop: filled at the entry price, or at the open if the stock gaps above it;
+      a gap of more than MAX_GAP_RISK risks above the entry (or past the target) is skipped as NOFILL;
     - if the stop and the target are both inside one bar, the stop is assumed to come first;
     - on the day the entry triggers after opening below it, the day's low is assumed to have come
       before the fill, so only a close at or under the stop counts as stopped out that day;
@@ -1115,7 +1121,7 @@ def simulate(tr, bars, k=1.0):
                     return done("EXPIRED", None, day)
                 continue
             fill, fill_day, first = (o if o >= entry else entry), day, True
-            if fill >= final:  # gapped past the target: nobody would chase that
+            if fill >= final or fill - entry > MAX_GAP_RISK * risk:  # gapped away: nobody would chase that
                 fill = None
                 return done("NOFILL", None, day)
             filled = True
@@ -1212,7 +1218,7 @@ def _line_closed(r):
     if res == "EXPIRED":
         return "\u2022 %s: entry above %s never triggered" % (who, fp(r["entry"]))
     if res == "NOFILL":
-        return "\u2022 %s: gapped past the target, no trade" % who
+        return "\u2022 %s: opened too far above the entry, no trade" % who
     lab = {"T1": "target 1 hit", "T2": "target 2 hit", "SL": "stopped out",
            "EOD": "closed at the day's close", "TIMEOUT": "closed after %d sessions" % r["held"]}[res]
     when = _d(r["fill_date"]) if r["fill_date"] == r["exit_date"] else "%s to %s" % (_d(r["fill_date"]), _d(r["exit_date"]))
@@ -1221,6 +1227,8 @@ def _line_closed(r):
 
 def _line_open(r):
     who = "%s %s" % (r["sym"], r["kind"])
+    if r["status"] == "pending" and r["kind"] == "intraday":
+        return "\u2022 %s: no price data yet for the session after the pick (picked %s)" % (who, _d(r["pick_date"]))
     if r["status"] == "pending":
         return "\u2022 %s: waiting for a move above %s (picked %s)" % (who, fp(r["entry"]), _d(r["pick_date"]))
     risk = r["entry"] - r["sl"]

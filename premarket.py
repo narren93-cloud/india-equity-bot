@@ -128,6 +128,7 @@ def fii_dii():
 def tidy(title):
     """Feeds sometimes escape their titles twice (S&amp;amp;P, day&amp;#39;s): undo that, then escape once for Telegram."""
     t = title or ""
+    t = re.sub(r"(?<=\w)#(\d{2,5});", lambda m: chr(int(m.group(1))), t)  # "day#39;s" lost its ampersand at the source
     for _ in range(3):
         u = html.unescape(t)
         if u == t:
