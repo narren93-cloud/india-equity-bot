@@ -1,4 +1,4 @@
-import os, re, html, datetime as dt
+import os, re, time, html, datetime as dt
 import requests, yfinance as yf, feedparser
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -38,10 +38,19 @@ def quote(sym):
         return None
 
 
-def nse_get(path):
-    s = requests.Session()
-    s.get("https://www.nseindia.com", headers=NSE_HDR, timeout=15)
-    return s.get("https://www.nseindia.com/api/" + path, headers=NSE_HDR, timeout=15).json()
+def nse_get(path, tries=3, pause=5):
+    """NSE blocks GitHub's servers now and then, so try a few times with a fresh session."""
+    last = None
+    for i in range(tries):
+        try:
+            s = requests.Session()
+            s.get("https://www.nseindia.com", headers=NSE_HDR, timeout=15)
+            return s.get("https://www.nseindia.com/api/" + path, headers=NSE_HDR, timeout=15).json()
+        except Exception as e:
+            last = e
+            if i < tries - 1:
+                time.sleep(pause)
+    raise last
 
 
 _nse_indices = None
@@ -83,6 +92,20 @@ def index_quote(sym, today):
     return q
 
 
+INDICES = ("^NSEI", "^NSEBANK", "^INDIAVIX")
+
+
+def fresh_indices(today, tries=11, pause=300):
+    """Yahoo sometimes publishes yesterday's Indian index data an hour late. Wait for it (up to about
+    50 minutes) instead of posting the day before's numbers; after that, post with the warning."""
+    for i in range(tries):
+        out = {s: index_quote(s, today) for s in INDICES}
+        if all(q and not q.get("stale") for q in out.values()) or i == tries - 1:
+            return out
+        print("Index data is not up to date yet (try %d of %d); waiting %d seconds" % (i + 1, tries, pause))
+        time.sleep(pause)
+
+
 def stale_note(q):
     return f" ⚠ data of {q['date']:%d %b}" if q and q.get("stale") else ""
 
@@ -91,8 +114,10 @@ def line(label, q, nd=2):
     label = html.escape(label, quote=False)
     if not q:
         return f"{label}: n/a"
-    ic = "🟢" if q["chg"] >= 0 else "🔴"
-    return f"{ic} {label}: {q['close']:,.{nd}f} ({q['chg']:+.2f}%){stale_note(q)}"
+    chg = round(float(q["chg"]), 2) + 0.0  # + 0.0 turns -0.0 into 0.0
+    ic = "⚪" if chg == 0 else "🟢" if chg > 0 else "🔴"
+    shown = "0.00%" if chg == 0 else f"{chg:+.2f}%"
+    return f"{ic} {label}: {q['close']:,.{nd}f} ({shown}){stale_note(q)}"
 
 
 def pivots(q):
@@ -170,8 +195,8 @@ def main():
     if not TOKEN or not CHAT:
         raise SystemExit("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set")
     today = dt.datetime.utcnow() + dt.timedelta(hours=5, minutes=30)
-    nifty, bank = index_quote("^NSEI", today), index_quote("^NSEBANK", today)
-    vix = index_quote("^INDIAVIX", today)
+    idx = fresh_indices(today)
+    nifty, bank, vix = idx["^NSEI"], idx["^NSEBANK"], idx["^INDIAVIX"]
     globals_ = [(lab, quote(sym), nd) for lab, sym, nd in [
         ("S&P 500", "^GSPC", 0), ("Nasdaq", "^IXIC", 0), ("Nikkei", "^N225", 0),
         ("Hang Seng", "^HSI", 0), ("Brent", "BZ=F", 2), ("Gold", "GC=F", 0),
