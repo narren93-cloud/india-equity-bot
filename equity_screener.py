@@ -1,4 +1,4 @@
-import os, io, re, csv, html, datetime as dt
+import os, io, re, csv, time, html, datetime as dt
 import urllib.parse as up
 import numpy as np
 import pandas as pd
@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-VERSION = "v3.3"
+VERSION = "v3.4"
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 
@@ -533,31 +533,36 @@ def stale_quarter(text, now):
 
 
 # ----------------------------------------------------------- fetchers
-def fetch_nse(days=6):
+def fetch_nse(days=6, tries=3, pause=5):
     items = []
-    try:
-        hdr = {"User-Agent": UA, "Accept": "application/json,*/*",
-               "Accept-Language": "en-US,en;q=0.9",
-               "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-announcements"}
-        s = requests.Session()
-        s.get("https://www.nseindia.com", headers=hdr, timeout=15)
-        to = ist_now()
-        fr = to - dt.timedelta(days=days)
-        url = ("https://www.nseindia.com/api/corporate-announcements?index=equities"
-               "&from_date=%s&to_date=%s" % (fr.strftime("%d-%m-%Y"), to.strftime("%d-%m-%Y")))
-        data = s.get(url, headers=hdr, timeout=30).json()
-        if isinstance(data, dict):
-            data = data.get("data", [])
-        for r in data:
-            try:
-                when = dt.datetime.strptime(r.get("an_dt", "")[:20].strip(), "%d-%b-%Y %H:%M:%S")
-            except Exception:
-                when = ist_now()
-            text = clean("%s. %s" % (r.get("desc", ""), r.get("attchmntText", "")))
-            items.append(dict(sym=str(r.get("symbol", "")).strip(), text=text,
-                              src="NSE", when=when, link=""))
-    except Exception as e:
-        print("NSE announcements failed:", str(e)[:150])
+    for attempt in range(tries):
+        try:
+            hdr = {"User-Agent": UA, "Accept": "application/json,*/*",
+                   "Accept-Language": "en-US,en;q=0.9",
+                   "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-announcements"}
+            s = requests.Session()
+            s.get("https://www.nseindia.com", headers=hdr, timeout=15)
+            to = ist_now()
+            fr = to - dt.timedelta(days=days)
+            url = ("https://www.nseindia.com/api/corporate-announcements?index=equities"
+                   "&from_date=%s&to_date=%s" % (fr.strftime("%d-%m-%Y"), to.strftime("%d-%m-%Y")))
+            data = s.get(url, headers=hdr, timeout=30).json()
+            if isinstance(data, dict):
+                data = data.get("data", [])
+            for r in data:
+                try:
+                    when = dt.datetime.strptime(r.get("an_dt", "")[:20].strip(), "%d-%b-%Y %H:%M:%S")
+                except Exception:
+                    when = ist_now()
+                text = clean("%s. %s" % (r.get("desc", ""), r.get("attchmntText", "")))
+                items.append(dict(sym=str(r.get("symbol", "")).strip(), text=text,
+                                  src="NSE", when=when, link=""))
+            if items:
+                break
+        except Exception as e:
+            print("NSE announcements failed (try %d of %d):" % (attempt + 1, tries), str(e)[:150])
+        if attempt < tries - 1:
+            time.sleep(pause)
     print("NSE announcements:", len(items))
     return items
 
@@ -611,12 +616,28 @@ def strip_publisher(title, pub):
 
 
 def fetch_news():
-    items = []
+    items, status, blocked_in_a_row = [], {}, 0
+    hdr = {"User-Agent": UA, "Accept": "application/rss+xml,application/xml,text/xml,*/*",
+           "Accept-Language": "en-IN,en;q=0.9"}
     for q in NEWS_QUERIES:
         try:
             url = ("https://news.google.com/rss/search?q=%s&hl=en-IN&gl=IN&ceid=IN:en"
                    % up.quote(q + " when:5d"))
-            feed = feedparser.parse(url)
+            r = None
+            for attempt in range(3):
+                r = requests.get(url, headers=hdr, timeout=20)
+                if r.status_code not in (429, 503):
+                    break
+                time.sleep(5 * (attempt + 1))
+            status[r.status_code] = status.get(r.status_code, 0) + 1
+            if r.status_code != 200:
+                blocked_in_a_row += 1
+                if blocked_in_a_row >= 3:
+                    print("Google News keeps refusing; skipping the remaining queries")
+                    break
+                continue
+            blocked_in_a_row = 0
+            feed = feedparser.parse(r.content)
             for e in feed.entries[:40]:
                 tp = e.get("published_parsed")
                 when = (dt.datetime(*tp[:6]) + dt.timedelta(hours=5, minutes=30)) if tp else ist_now()
@@ -624,9 +645,27 @@ def fetch_news():
                 items.append(dict(sym=None, text=strip_publisher(clean(e.get("title", "")), pub), src="News",
                                   when=when, link=e.get("link", "")))
         except Exception as e:
+            status["error"] = status.get("error", 0) + 1
             print("news query failed:", q, str(e)[:100])
+    print("News HTTP statuses:", status)
     print("News headlines:", len(items))
     return items
+
+
+NEWS_WAITS = 3     # when NSE and Google News both answer nothing, wait and try again this many times
+NEWS_WAIT = 300    # seconds between those tries
+
+
+def fetch_all():
+    raw = fetch_nse() + fetch_bse() + fetch_news()
+    for n in range(NEWS_WAITS):
+        if any(r["src"] in ("NSE", "News") for r in raw):
+            break
+        print("No NSE announcements and no news; waiting %d seconds, then trying again (%d of %d)"
+              % (NEWS_WAIT, n + 1, NEWS_WAITS))
+        time.sleep(NEWS_WAIT)
+        raw = fetch_nse() + fetch_bse() + fetch_news()
+    return raw
 
 
 ORDER_VERB = re.compile(r"\b(bags?|bagged|bagging|wins?|won|secures?|secured|receives?|received|lands?|gets?|awarded|clinches?|inks?|signs?)\b")
@@ -995,7 +1034,7 @@ def draw(p, date_txt):
     return buf
 
 
-def caption(p, date_txt):
+def caption(p, date_txt, notes=()):
     L = ["Nifty 200 screen | " + date_txt,
          "Market: %s%s" % (p["bias"], " (%s)" % p["bsub"] if p["bsub"] else "")]
     if len(p["sectors"]):
@@ -1003,6 +1042,7 @@ def caption(p, date_txt):
         L.append("Top sectors: " + ", ".join("%s %+.1f%%" % (i, r["chg"]) for i, r in top.iterrows()))
     L.append("Intraday: " + (", ".join("%s (%s)" % (r["sym"], r["conv"]) for r in p["intraday"]) or "none"))
     L.append("Swing: " + (", ".join("%s (%s)" % (r["sym"], r["conv"]) for r in p["swing"]) or "none"))
+    L += list(notes)
     return "\n".join(L)[:1000]
 
 
@@ -1251,12 +1291,13 @@ def track_record(log):
         if not taken:
             continue
         pos = sum(1 for r in taken if r["r"] > 0)
-        s = "%s: %d trades, %d%% ended positive, average %+.2fR" % (
-            kind, len(taken), round(100.0 * pos / len(taken)), sum(r["r"] for r in taken) / len(taken))
+        s = "%s: %d trade%s, %d%% ended positive, average %+.2fR" % (
+            kind, len(taken), "" if len(taken) == 1 else "s", round(100.0 * pos / len(taken)),
+            sum(r["r"] for r in taken) / len(taken))
         if kind == "swing":
             s += ", target 1 touched in %d%%" % round(100.0 * sum(1 for r in taken if r["t1_hit"]) / len(taken))
         if skipped:
-            s += ", %d never triggered" % skipped
+            s += ", %d not taken (never triggered, or opened too far above the entry)" % skipped
         if len(taken) < 10:
             s += " (too few to judge yet)"
         out.append(s)
@@ -1270,6 +1311,8 @@ def trade_report(log, closed, last):
     if not closed and not live:
         return ""
     L = []
+    waiting = [r for r in live if r["status"] == "pending"]
+    live = [r for r in live if r["status"] != "pending"]
     if closed:
         L.append("Closed since the last run:")
         L += [_line_closed(r) for r in closed[:12]]
@@ -1282,6 +1325,14 @@ def trade_report(log, closed, last):
         L += [_line_open(r) for r in live[:15]]
         if len(live) > 15:
             L.append("... and %d more" % (len(live) - 15))
+    if waiting:
+        if L:
+            L.append("")
+        L.append("Waiting for entry:")
+        L.append("; ".join(("%s above %s (%s)" % (r["sym"], fp(r["entry"]), _d(r["pick_date"]))) if r["kind"] == "swing"
+                           else ("%s intraday: no price data yet" % r["sym"]) for r in waiting[:25]))
+        if len(waiting) > 25:
+            L.append("... and %d more" % (len(waiting) - 25))
     rec = track_record(log)
     if rec:
         L += ["", "Track record (closed trades, last 50 per type):"] + rec
@@ -1334,8 +1385,13 @@ def main():
         send_text("Equity screener: price data not available right now (%d stocks)." % len(data))
         return
     mt = make_matcher(universe)
-    raw = fetch_nse() + fetch_bse() + fetch_news()
+    raw = fetch_all()
     items = tag_items(raw, mt, universe)
+    notes = []
+    if not any(r["src"] == "NSE" for r in raw):
+        notes.append("\u26a0 No NSE announcements today (NSE did not answer): news triggers are incomplete.")
+    if not any(r["src"] == "News" for r in raw):
+        notes.append("\u26a0 No news headlines today (Google News did not answer): news triggers are missing.")
     print("Tagged items:", len(items), "positive:", sum(1 for i in items if i["dir"] == "pos"))
     print("Confirmed by exchange + news:", sum(1 for i in items if "News" in i["src"] and i["src"] != "News"))
     if "Nifty 50" in idx:
@@ -1366,8 +1422,8 @@ def main():
     with open("equity_dashboard.png", "wb") as f:
         f.write(buf.getvalue())
     buf.seek(0)
-    if not send_photo(buf, caption(p, date_txt)):
-        send_text(caption(p, date_txt))
+    if not send_photo(buf, caption(p, date_txt, notes)):
+        send_text(caption(p, date_txt, notes))
     for m in news_message(p):
         send_text(m, html_mode=True)
     if log_ok:
