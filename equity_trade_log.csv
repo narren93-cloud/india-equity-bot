@@ -6,7 +6,7 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-11-30|intraday|BDL,2026-11-30,intraday,BDL,Cap Goods,B,No fresh news | technical + sector,1130.13,1111.94,1166.51,,1119.55,closed,2026-12-01,1130.13,2026-12-01,1136.0,EOD,0.32,0,1,2026-12-01,1136.0
 2026-11-30|swing|TECHM,2026-11-30,swing,TECHM,IT,A,Bonus | Medium: Tech Mahindra share price declines over 50% ,951.45,899.22,1055.91,1108.14,950.5,closed,2026-12-01,951.45,2026-12-03,899.22,SL,-1.0,0,3,2026-12-03,896.0
 2026-11-30|swing|UNITDSPR,2026-11-30,swing,UNITDSPR,FMCG,B,No fresh news | technical + sector,1496.5,1457.6,1574.29,1613.18,1475.0,closed,,,2026-12-07,,EXPIRED,,0,0,2026-12-07,1477.0
-2026-11-30|swing|MANKIND,2026-11-30,swing,MANKIND,Healthcare,B,No fresh news | technical + sector,2745.34,2619.36,2997.31,3123.29,2730.0,open,2026-12-01,2746.3,,,,,0,7,2026-12-09,2758.0
+2026-11-30|swing|MANKIND,2026-11-30,swing,MANKIND,Healthcare,B,No fresh news | technical + sector,2745.34,2619.36,2997.31,3123.29,2730.0,open,2026-12-01,2746.3,,,,,0,8,2026-12-10,2734.0
 2026-11-30|swing|HINDUNILVR,2026-11-30,swing,HINDUNILVR,FMCG,B,No fresh news | technical + sector,2192.29,2092.78,2391.31,2490.83,2146.7,open,2026-12-04,2192.29,,,,,0,4,2026-12-09,2233.6
 2026-11-30|swing|PHOENIXLTD,2026-11-30,swing,PHOENIXLTD,Realty,B,No fresh news | technical + sector,2333.93,2211.7,2578.4,2700.63,2331.6,closed,2026-12-01,2564.7,2026-12-01,,NOFILL,,0,0,2026-12-01,2247.3
 2026-12-01|intraday|BOSCHLTD,2026-12-01,intraday,BOSCHLTD,Auto,B,Split | Medium: Bosch Stock Split and Bonus: One Share Becom,54038.98,53377.62,55361.72,,53800.0,closed,2026-12-02,54038.98,2026-12-02,53810.0,EOD,-0.35,0,1,2026-12-02,53810.0
@@ -15,49 +15,55 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-12-01|swing|LT,2026-12-01,swing,LT,Construction,A,"Order | Medium: L&T bags Rs 10,000-15,000 crore order from G",4194.19,4105.0,4372.57,4461.76,4132.4,open,2026-12-08,4194.19,,,,,0,2,2026-12-09,4137.5
 2026-12-01|swing|LUPIN,2026-12-01,swing,LUPIN,Healthcare,B,Approval | Medium: Lupin gets US FDA nod for generic diabete,2167.06,2074.77,2351.65,2443.95,2152.3,closed,,,2026-12-08,,EXPIRED,,0,0,2026-12-08,2105.4
 2026-12-01|swing|BEL,2026-12-01,swing,BEL,Cap Goods,B,No fresh news | technical + sector,422.42,404.74,457.78,475.45,419.55,closed,2026-12-03,422.42,2026-12-08,404.74,SL,-1.0,0,4,2026-12-08,409.25
-2026-12-01|swing|AUROPHARMA,2026-12-01,swing,AUROPHARMA,Healthcare,B,No fresh news | technical + sector,1854.05,1787.9,1986.36,2052.51,1852.1,open,2026-12-02,1854.05,,,,,0,5,2026-12-08,1890.7
-2026-12-01|swing|VBL,2026-12-01,swing,VBL,FMCG,B,No fresh news | technical + sector,435.43,422.05,462.21,475.59,432.1,open,2026-12-07,435.43,,,,,0,3,2026-12-09,433.0
+2026-12-01|swing|AUROPHARMA,2026-12-01,swing,AUROPHARMA,Healthcare,B,No fresh news | technical + sector,1854.05,1787.9,1986.36,2052.51,1852.1,open,2026-12-02,1854.05,,,,,0,6,2026-12-09,1900.0
+2026-12-01|swing|VBL,2026-12-01,swing,VBL,FMCG,B,No fresh news | technical + sector,435.43,422.05,462.21,475.59,432.1,closed,2026-12-07,435.43,2026-12-10,422.05,SL,-1.0,0,4,2026-12-10,421.7
 2026-12-01|intraday|GLENMARK,2026-12-01,intraday,GLENMARK,Healthcare,B,Upgrade | Medium: Credit Rating- Revision. Crisil Ratings ha,2928.93,2888.8,3009.17,,2915.0,closed,2026-12-02,2928.93,2026-12-02,2912.4,EOD,-0.41,0,1,2026-12-02,2912.4
 2026-12-02|intraday|TRENT,2026-12-02,intraday,TRENT,Cons Services,B,No fresh news | technical + sector,3468.46,3424.9,3555.59,,3450.0,closed,,,2026-12-03,,EXPIRED,,0,0,2026-12-03,3445.0
-2026-12-02|swing|BIOCON,2026-12-02,swing,BIOCON,Healthcare,B,No fresh news | technical + sector,375.83,358.4,410.68,428.1,365.25,open,2026-12-03,375.83,,,,,0,5,2026-12-09,394.45
-2026-12-02|swing|CIPLA,2026-12-02,swing,CIPLA,Healthcare,B,No fresh news | technical + sector,1463.06,1427.7,1533.78,1569.15,1433.2,open,2026-12-03,1463.06,,,,,0,4,2026-12-08,1498.9
+2026-12-02|swing|BIOCON,2026-12-02,swing,BIOCON,Healthcare,B,No fresh news | technical + sector,375.83,358.4,410.68,428.1,365.25,open,2026-12-03,375.83,,,,,0,6,2026-12-10,401.3
+2026-12-02|swing|CIPLA,2026-12-02,swing,CIPLA,Healthcare,B,No fresh news | technical + sector,1463.06,1427.7,1533.78,1569.15,1433.2,open,2026-12-03,1463.06,,,,,0,5,2026-12-09,1487.0
 2026-12-02|swing|UNIONBANK,2026-12-02,swing,UNIONBANK,Financials,B,No fresh news | technical + sector,218.97,208.51,239.89,250.35,,closed,,,2026-12-09,,EXPIRED,,0,0,2026-12-09,211.0
-2026-12-02|swing|ICICIGI,2026-12-02,swing,ICICIGI,Financials,B,No fresh news | technical + sector,1764.06,1711.3,1869.59,1922.35,,pending,,,,,,,0,0,2026-12-08,1711.7
-2026-12-02|swing|OBEROIRLTY,2026-12-02,swing,OBEROIRLTY,Realty,A,Results | Medium: Oberoi Realty Q2FY27 Results: Net profit r,1994.59,1886.67,2210.43,2318.35,1955.5,pending,,,,,,,0,0,2026-12-08,1924.7
-2026-12-02|swing|ABB,2026-12-02,swing,ABB,Cap Goods,B,No fresh news | technical + sector,7527.52,7118.67,8345.22,8754.07,7450.0,open,2026-12-03,7527.52,,,,,0,5,2026-12-09,7291.0
+2026-12-02|swing|ICICIGI,2026-12-02,swing,ICICIGI,Financials,B,No fresh news | technical + sector,1764.06,1711.3,1869.59,1922.35,,closed,,,2026-12-09,,EXPIRED,,0,0,2026-12-09,1681.9
+2026-12-02|swing|OBEROIRLTY,2026-12-02,swing,OBEROIRLTY,Realty,A,Results | Medium: Oberoi Realty Q2FY27 Results: Net profit r,1994.59,1886.67,2210.43,2318.35,1955.5,closed,,,2026-12-09,,EXPIRED,,0,0,2026-12-09,1894.0
+2026-12-02|swing|ABB,2026-12-02,swing,ABB,Cap Goods,B,No fresh news | technical + sector,7527.52,7118.67,8345.22,8754.07,7450.0,open,2026-12-03,7527.52,,,,,0,6,2026-12-10,7419.0
 2026-12-03|intraday|APARINDS,2026-12-03,intraday,APARINDS,Cap Goods,B,No fresh news | technical + sector,15744.73,15426.34,16381.51,,15701.0,closed,2026-12-04,15799.0,2026-12-04,15426.34,SL,-1.17,0,1,2026-12-04,15567.0
 2026-12-03|intraday|BIOCON,2026-12-03,intraday,BIOCON,Healthcare,B,No fresh news | technical + sector,381.03,376.2,390.7,,378.8,closed,,,2026-12-04,,EXPIRED,,0,0,2026-12-04,377.0
 2026-12-03|intraday|CIPLA,2026-12-03,intraday,CIPLA,Healthcare,B,No fresh news | technical + sector,1472.47,1458.0,1501.41,,1464.0,closed,2026-12-04,1472.47,2026-12-04,1470.0,EOD,-0.17,0,1,2026-12-04,1470.0
-2026-12-03|swing|SRF,2026-12-03,swing,SRF,Chemicals,B,No fresh news | technical + sector,2651.65,2536.28,2882.39,2997.76,2630.0,open,2026-12-08,2651.65,,,,,0,1,2026-12-08,2722.4
-2026-12-03|swing|DRREDDY,2026-12-03,swing,DRREDDY,Healthcare,B,No fresh news | technical + sector,1406.4,1351.43,1516.36,1571.34,1405.0,open,2026-12-04,1406.4,,,,,0,4,2026-12-09,1444.0
-2026-12-03|swing|NTPC,2026-12-03,swing,NTPC,Power,B,No fresh news | technical + sector,328.23,317.35,349.98,360.86,326.3,open,2026-12-07,328.23,,,,,0,2,2026-12-08,322.5
+2026-12-03|swing|SRF,2026-12-03,swing,SRF,Chemicals,B,No fresh news | technical + sector,2651.65,2536.28,2882.39,2997.76,2630.0,open,2026-12-08,2651.65,,,,,0,2,2026-12-09,2697.3
+2026-12-03|swing|DRREDDY,2026-12-03,swing,DRREDDY,Healthcare,B,No fresh news | technical + sector,1406.4,1351.43,1516.36,1571.34,1405.0,open,2026-12-04,1406.4,,,,,0,5,2026-12-10,1417.0
+2026-12-03|swing|NTPC,2026-12-03,swing,NTPC,Power,B,No fresh news | technical + sector,328.23,317.35,349.98,360.86,326.3,closed,2026-12-07,328.23,2026-12-10,317.35,SL,-1.0,0,4,2026-12-10,313.55
 2026-12-04|intraday|BANKINDIA,2026-12-04,intraday,BANKINDIA,Financials,B,No fresh news | technical + sector,170.17,167.49,175.52,,168.59,closed,2026-12-07,170.17,2026-12-07,175.29,EOD,1.91,0,1,2026-12-07,175.29
 2026-12-04|intraday|BANKBARODA,2026-12-04,intraday,BANKBARODA,Financials,B,No fresh news | technical + sector,290.69,286.93,298.22,,289.0,closed,2026-12-07,290.69,2026-12-07,292.35,EOD,0.44,0,1,2026-12-07,292.35
 2026-12-04|intraday|HCLTECH,2026-12-04,intraday,HCLTECH,IT,B,No fresh news | technical + sector,1442.44,1421.0,1485.33,,1438.8,closed,2026-12-07,1448.0,2026-12-07,1485.33,T1,1.74,1,1,2026-12-07,1512.0
 2026-12-04|intraday|BSE,2026-12-04,intraday,BSE,Financials,B,Buyback | Medium: Bluechip Tex submits buyback resolution co,4133.03,4072.73,4253.63,,4121.4,closed,2026-12-07,4135.8,2026-12-07,4072.73,SL,-1.05,0,1,2026-12-07,4078.9
 2026-12-04|intraday|OBEROIRLTY,2026-12-04,intraday,OBEROIRLTY,Realty,B,Results | Medium: Oberoi Realty Q2FY27 Results: Net profit r,1935.93,1907.52,1992.76,,1934.0,closed,,,2026-12-07,,EXPIRED,,0,0,2026-12-07,1910.0
-2026-12-04|swing|MAXHEALTH,2026-12-04,swing,MAXHEALTH,Healthcare,B,Results | Medium: Max Healthcare Q2FY27 Results: Revenue ris,1116.52,1051.73,1246.08,1310.87,1087.8,pending,,,,,,,0,0,2026-12-08,1072.2
+2026-12-04|swing|MAXHEALTH,2026-12-04,swing,MAXHEALTH,Healthcare,B,Results | Medium: Max Healthcare Q2FY27 Results: Revenue ris,1116.52,1051.73,1246.08,1310.87,1087.8,pending,,,,,,,0,0,2026-12-10,1064.0
 2026-12-07|intraday|DRREDDY,2026-12-07,intraday,DRREDDY,Healthcare,A,Approval | Medium: Dr. Reddy’s Shares Soar 4% on USFDA Appro,1443.24,1428.28,1473.17,,1437.0,closed,2026-12-08,1443.24,2026-12-08,1446.8,EOD,0.24,0,1,2026-12-08,1446.8
 2026-12-07|intraday|BOSCHLTD,2026-12-07,intraday,BOSCHLTD,Auto,B,Split | Medium: Bosch Share Price Hits Record High Ahead of ,56796.74,56111.56,58167.11,,56300.0,closed,2026-12-08,56796.74,2026-12-08,56475.0,EOD,-0.47,0,1,2026-12-08,56475.0
 2026-12-07|intraday|TCS,2026-12-07,intraday,TCS,IT,B,No fresh news | technical + sector,2667.66,2628.18,2746.63,,2664.6,closed,2026-12-08,2667.66,2026-12-08,2667.1,EOD,-0.01,0,1,2026-12-08,2667.1
 2026-12-07|intraday|PERSISTENT,2026-12-07,intraday,PERSISTENT,IT,B,No fresh news | technical + sector,6457.45,6365.21,6641.93,,6401.0,closed,2026-12-08,6457.45,2026-12-08,6425.0,EOD,-0.35,0,1,2026-12-08,6425.0
 2026-12-07|intraday|WIPRO,2026-12-07,intraday,WIPRO,IT,B,No fresh news | technical + sector,202.15,199.49,207.47,,200.9,closed,2026-12-08,202.15,2026-12-08,202.36,EOD,0.08,0,1,2026-12-08,202.36
 2026-12-07|swing|TECHM,2026-12-07,swing,TECHM,IT,A,Bonus | Medium: Tech Mahindra bonus shares: demat and price ,964.96,907.17,1080.54,1138.34,963.05,open,2026-12-09,964.96,,,,,0,1,2026-12-09,962.25
-2026-12-07|swing|GAIL,2026-12-07,swing,GAIL,Oil & Gas,B,No fresh news | technical + sector,198.7,190.02,216.05,224.72,196.41,open,2026-12-08,198.7,,,,,0,2,2026-12-09,198.5
-2026-12-07|swing|TCS,2026-12-07,swing,TCS,IT,B,No fresh news | technical + sector,2667.66,2509.73,2983.54,3141.48,2664.6,open,2026-12-08,2667.66,,,,,0,2,2026-12-09,2693.0
-2026-12-07|swing|WIPRO,2026-12-07,swing,WIPRO,IT,B,No fresh news | technical + sector,202.15,191.51,223.44,234.08,200.9,open,2026-12-08,202.15,,,,,0,2,2026-12-09,204.29
+2026-12-07|swing|GAIL,2026-12-07,swing,GAIL,Oil & Gas,B,No fresh news | technical + sector,198.7,190.02,216.05,224.72,196.41,open,2026-12-08,198.7,,,,,0,3,2026-12-10,201.38
+2026-12-07|swing|TCS,2026-12-07,swing,TCS,IT,B,No fresh news | technical + sector,2667.66,2509.73,2983.54,3141.48,2664.6,open,2026-12-08,2667.66,,,,,0,3,2026-12-10,2670.1
+2026-12-07|swing|WIPRO,2026-12-07,swing,WIPRO,IT,B,No fresh news | technical + sector,202.15,191.51,223.44,234.08,200.9,open,2026-12-08,202.15,,,,,0,3,2026-12-10,200.03
 2026-12-07|swing|PERSISTENT,2026-12-07,swing,PERSISTENT,IT,B,No fresh news | technical + sector,6457.45,6100.5,7171.35,7528.3,6401.0,open,2026-12-08,6457.45,,,,,0,2,2026-12-09,6425.0
 2026-12-08|intraday|WAAREEENER,2026-12-08,intraday,WAAREEENER,Cap Goods,B,No fresh news | technical + sector,2459.36,2423.6,2530.86,,2444.0,closed,,,2026-12-09,,EXPIRED,,0,0,2026-12-09,2380.0
 2026-12-08|intraday|TITAN,2026-12-08,intraday,TITAN,Cons Durables,B,No fresh news | technical + sector,4846.84,4785.73,4969.07,,4828.7,closed,2026-12-09,4846.84,2026-12-09,4785.73,SL,-1.0,0,1,2026-12-09,4765.8
 2026-12-08|intraday|HCLTECH,2026-12-08,intraday,HCLTECH,IT,B,No fresh news | technical + sector,1560.36,1536.67,1607.74,,1555.0,closed,2026-12-09,1560.36,2026-12-09,1604.6,EOD,1.87,0,1,2026-12-09,1604.6
 2026-12-08|intraday|BRITANNIA,2026-12-08,intraday,BRITANNIA,FMCG,B,Expansion | Medium: Acquisition. Pursuant to Regulation 30 r,5024.52,4961.98,5149.61,,4904.2,closed,,,2026-12-09,,EXPIRED,,0,0,2026-12-09,4944.0
 2026-12-08|intraday|LT,2026-12-08,intraday,LT,Construction,B,Order | Medium: L&T Secures ₹10 Billion To ₹25 Billion Contr,4199.2,4163.94,4269.71,,4160.0,closed,2026-12-09,4199.2,2026-12-09,4163.94,SL,-1.0,0,1,2026-12-09,4137.5
-2026-12-08|swing|RADICO,2026-12-08,swing,RADICO,FMCG,B,Results | Medium: Radico Khaitan Q2FY27 Results: Net profit ,4757.95,4532.0,5209.86,5435.81,4718.0,pending,,,,,,,0,0,,
-2026-12-08|swing|INFY,2026-12-08,swing,INFY,IT,B,No fresh news | technical + sector,1262.76,1187.52,1413.25,1488.49,1228.9,pending,,,,,,,0,0,2026-12-09,1252.8
+2026-12-08|swing|RADICO,2026-12-08,swing,RADICO,FMCG,B,Results | Medium: Radico Khaitan Q2FY27 Results: Net profit ,4757.95,4532.0,5209.86,5435.81,4718.0,pending,,,,,,,0,0,2026-12-10,4680.0
+2026-12-08|swing|INFY,2026-12-08,swing,INFY,IT,B,No fresh news | technical + sector,1262.76,1187.52,1413.25,1488.49,1228.9,pending,,,,,,,0,0,2026-12-10,1228.0
 2026-12-08|swing|JINDALSTEL,2026-12-08,swing,JINDALSTEL,Metals,B,No fresh news | technical + sector,1153.05,1093.87,1271.41,1330.59,1151.9,pending,,,,,,,0,0,2026-12-09,1148.5
-2026-12-09|intraday|MOTILALOFS,2026-12-09,intraday,MOTILALOFS,Financials,B,No fresh news | technical + sector,1292.19,1269.96,1336.65,,1279.5,pending,,,,,,,0,0,,
-2026-12-09|intraday|NYKAA,2026-12-09,intraday,NYKAA,Cons Services,B,No fresh news | technical + sector,383.28,378.33,393.18,,381.4,pending,,,,,,,0,0,,
-2026-12-09|intraday|ZYDUSLIFE,2026-12-09,intraday,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1221.92,1269.67,,1230.0,pending,,,,,,,0,0,,
+2026-12-09|intraday|MOTILALOFS,2026-12-09,intraday,MOTILALOFS,Financials,B,No fresh news | technical + sector,1292.19,1269.96,1336.65,,1279.5,closed,,,2026-12-10,,EXPIRED,,0,0,2026-12-10,1283.0
+2026-12-09|intraday|NYKAA,2026-12-09,intraday,NYKAA,Cons Services,B,No fresh news | technical + sector,383.28,378.33,393.18,,381.4,closed,2026-12-10,383.28,2026-12-10,378.33,SL,-1.0,0,1,2026-12-10,370.1
+2026-12-09|intraday|ZYDUSLIFE,2026-12-09,intraday,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1221.92,1269.67,,1230.0,closed,2026-12-10,1249.9,2026-12-10,1249.0,EOD,-0.06,0,1,2026-12-10,1249.0
 2026-12-09|intraday|LTM,2026-12-09,intraday,LTM,IT,B,No fresh news | technical + sector,4591.89,4518.47,4738.72,,,pending,,,,,,,0,0,,
-2026-12-09|intraday|HAL,2026-12-09,intraday,HAL,Cap Goods,B,Order | Medium: Bagging/Receiving of orders/contracts. Hindu,5567.06,5501.54,5698.11,,5438.0,pending,,,,,,,0,0,,
-2026-12-09|swing|ZYDUSLIFE,2026-12-09,swing,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1174.16,1365.18,1428.85,1230.0,pending,,,,,,,0,0,,
+2026-12-09|intraday|HAL,2026-12-09,intraday,HAL,Cap Goods,B,Order | Medium: Bagging/Receiving of orders/contracts. Hindu,5567.06,5501.54,5698.11,,5438.0,closed,2026-12-10,5567.06,2026-12-10,5501.54,SL,-1.0,0,1,2026-12-10,5475.0
+2026-12-09|swing|ZYDUSLIFE,2026-12-09,swing,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1174.16,1365.18,1428.85,1230.0,open,2026-12-10,1249.9,,,,,0,1,2026-12-10,1249.0
+2026-12-10|intraday|BEL,2026-12-10,intraday,BEL,Cap Goods,B,Order | Medium: BEL receives orders worth Rs.755 Crore | Equ,422.42,417.71,431.84,,419.3,pending,,,,,,,0,0,,
+2026-12-10|intraday|COFORGE,2026-12-10,intraday,COFORGE,IT,B,Results | Medium: Coforge Limited Q2 profit rises 13.77% seq,2284.28,2245.47,2361.92,,2235.0,pending,,,,,,,0,0,,
+2026-12-10|swing|HAL,2026-12-10,swing,HAL,Cap Goods,B,Order | Medium: HAL Secures Rs 650 Cr Contract to Equip 32 C,5701.7,5421.46,6262.17,6542.4,5475.0,pending,,,,,,,0,0,,
+2026-12-10|swing|BEL,2026-12-10,swing,BEL,Cap Goods,B,Order | Medium: BEL receives orders worth Rs.755 Crore | Equ,422.42,403.58,460.11,478.95,419.3,pending,,,,,,,0,0,,
+2026-12-10|swing|360ONE,2026-12-10,swing,360ONE,Financials,B,No fresh news | technical + sector,1286.28,1217.74,1423.37,1491.91,,pending,,,,,,,0,0,,
+2026-12-10|swing|GLENMARK,2026-12-10,swing,GLENMARK,Healthcare,B,No fresh news | technical + sector,3083.78,2913.51,3424.33,3594.6,2990.0,pending,,,,,,,0,0,,
