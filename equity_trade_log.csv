@@ -60,22 +60,22 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-12-09|intraday|ZYDUSLIFE,2026-12-09,intraday,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1221.92,1269.67,,1230.0,closed,2026-12-10,1249.9,2026-12-10,1249.0,EOD,-0.06,0,1,2026-12-10,1249.0
 2026-12-09|intraday|LTM,2026-12-09,intraday,LTM,IT,B,No fresh news | technical + sector,4591.89,4518.47,4738.72,,,closed,,,2026-12-10,,EXPIRED,,0,0,2026-12-10,4480.0
 2026-12-09|intraday|HAL,2026-12-09,intraday,HAL,Cap Goods,B,Order | Medium: Bagging/Receiving of orders/contracts. Hindu,5567.06,5501.54,5698.11,,5438.0,closed,2026-12-10,5567.06,2026-12-10,5501.54,SL,-1.0,0,1,2026-12-10,5475.0
-2026-12-09|swing|ZYDUSLIFE,2026-12-09,swing,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1174.16,1365.18,1428.85,1230.0,open,2026-12-10,1249.9,,,,,0,11,2026-12-24,1310.2
+2026-12-09|swing|ZYDUSLIFE,2026-12-09,swing,ZYDUSLIFE,Healthcare,B,No fresh news | technical + sector,1237.84,1174.16,1365.18,1428.85,1230.0,open,2026-12-10,1249.9,,,,,0,13,2026-12-29,1307.9
 2026-12-10|intraday|BEL,2026-12-10,intraday,BEL,Cap Goods,B,Order | Medium: BEL receives orders worth Rs.755 Crore | Equ,422.42,417.71,431.84,,419.3,closed,,,2026-12-11,,EXPIRED,,0,0,2026-12-11,421.0
 2026-12-10|intraday|COFORGE,2026-12-10,intraday,COFORGE,IT,B,Results | Medium: Coforge Limited Q2 profit rises 13.77% seq,2284.28,2245.47,2361.92,,2235.0,closed,,,2026-12-11,,EXPIRED,,0,0,2026-12-11,2269.0
 2026-12-10|swing|HAL,2026-12-10,swing,HAL,Cap Goods,B,Order | Medium: HAL Secures Rs 650 Cr Contract to Equip 32 C,5701.7,5421.46,6262.17,6542.4,5475.0,closed,,,2026-12-17,,EXPIRED,,0,0,2026-12-17,5426.0
-2026-12-10|swing|BEL,2026-12-10,swing,BEL,Cap Goods,B,Order | Medium: BEL receives orders worth Rs.755 Crore | Equ,422.42,403.58,460.11,478.95,419.3,open,2026-12-14,422.6,,,,,0,10,2026-12-28,413.8
-2026-12-10|swing|360ONE,2026-12-10,swing,360ONE,Financials,B,No fresh news | technical + sector,1286.28,1217.74,1423.37,1491.91,,open,2026-12-14,1286.28,,,,,0,9,2026-12-24,1233.7
-2026-12-10|swing|GLENMARK,2026-12-10,swing,GLENMARK,Healthcare,B,No fresh news | technical + sector,3083.78,2913.51,3424.33,3594.6,2990.0,open,2026-12-15,3083.78,,,,,0,9,2026-12-28,3271.3
+2026-12-10|swing|BEL,2026-12-10,swing,BEL,Cap Goods,B,Order | Medium: BEL receives orders worth Rs.755 Crore | Equ,422.42,403.58,460.11,478.95,419.3,closed,2026-12-14,422.6,2026-12-29,403.58,SL,-1.01,0,11,2026-12-29,400.0
+2026-12-10|swing|360ONE,2026-12-10,swing,360ONE,Financials,B,No fresh news | technical + sector,1286.28,1217.74,1423.37,1491.91,,open,2026-12-14,1286.28,,,,,0,10,2026-12-28,1270.0
+2026-12-10|swing|GLENMARK,2026-12-10,swing,GLENMARK,Healthcare,B,No fresh news | technical + sector,3083.78,2913.51,3424.33,3594.6,2990.0,open,2026-12-15,3083.78,,,,,0,10,2026-12-29,3312.9
 2026-12-11|intraday|TMPV,2026-12-11,intraday,TMPV,Auto,B,No fresh news | technical + sector,270.17,266.21,278.09,,266.65,closed,,,2026-12-14,,EXPIRED,,0,0,2026-12-14,262.8
-2026-12-11|swing|LT,2026-12-11,swing,LT,Construction,B,"Order | Medium: L&T wins INR 1,000–2,500 crore residential c",4174.17,4080.0,4362.51,4456.68,4163.5,open,2026-12-14,4174.17,,,,,1,10,2026-12-28,4220.0
-2026-12-11|swing|HINDPETRO,2026-12-11,swing,HINDPETRO,Oil & Gas,B,No fresh news | technical + sector,396.4,378.06,433.07,451.41,393.5,open,2026-12-14,397.45,,,,,0,9,2026-12-24,393.2
+2026-12-11|swing|LT,2026-12-11,swing,LT,Construction,B,"Order | Medium: L&T wins INR 1,000–2,500 crore residential c",4174.17,4080.0,4362.51,4456.68,4163.5,open,2026-12-14,4174.17,,,,,1,11,2026-12-29,4187.0
+2026-12-11|swing|HINDPETRO,2026-12-11,swing,HINDPETRO,Oil & Gas,B,No fresh news | technical + sector,396.4,378.06,433.07,451.41,393.5,open,2026-12-14,397.45,,,,,0,11,2026-12-29,394.4
 2026-12-14|intraday|SUNPHARMA,2026-12-14,intraday,SUNPHARMA,Healthcare,B,No fresh news | technical + sector,1997.8,1976.57,2040.25,,1991.0,closed,2026-12-15,2005.0,2026-12-15,2040.25,T1,1.66,1,1,2026-12-15,2042.6
-2026-12-14|swing|SUNPHARMA,2026-12-14,swing,SUNPHARMA,Healthcare,B,No fresh news | technical + sector,1997.8,1912.88,2167.62,2252.53,1991.0,open,2026-12-15,2005.0,,,,,1,8,2026-12-24,2130.5
+2026-12-14|swing|SUNPHARMA,2026-12-14,swing,SUNPHARMA,Healthcare,B,No fresh news | technical + sector,1997.8,1912.88,2167.62,2252.53,1991.0,open,2026-12-15,2005.0,,,,,1,10,2026-12-29,2167.5
 2026-12-14|swing|DLF,2026-12-14,swing,DLF,Realty,B,No fresh news | technical + sector,813.86,780.1,881.39,915.15,799.8,closed,,,2026-12-21,,EXPIRED,,0,0,2026-12-21,791.1
 2026-12-14|swing|HDFCAMC,2026-12-14,swing,HDFCAMC,Financials,B,No fresh news | technical + sector,2765.46,2623.86,3048.68,3190.29,2758.0,closed,2026-12-15,2774.9,2026-12-24,2623.86,SL,-1.07,0,8,2026-12-24,2620.0
 2026-12-14|swing|BANKBARODA,2026-12-14,swing,BANKBARODA,Financials,B,No fresh news | technical + sector,300.5,289.25,323.0,334.25,294.5,closed,2026-12-18,300.5,2026-12-21,289.25,SL,-1.0,0,2,2026-12-21,288.95
-2026-12-14|swing|BAJAJ-AUTO,2026-12-14,swing,BAJAJ-AUTO,Auto,B,No fresh news | technical + sector,10675.66,10133.0,11760.99,12303.66,10633.0,open,2026-12-15,10675.66,,,,,0,8,2026-12-24,10385.0
+2026-12-14|swing|BAJAJ-AUTO,2026-12-14,swing,BAJAJ-AUTO,Auto,B,No fresh news | technical + sector,10675.66,10133.0,11760.99,12303.66,10633.0,open,2026-12-15,10675.66,,,,,0,10,2026-12-29,10437.0
 2026-12-14|intraday|JUBLFOOD,2026-12-14,intraday,JUBLFOOD,Cons Services,B,No fresh news | technical + sector,435.94,429.67,448.46,,409.55,closed,,,2026-12-15,,EXPIRED,,0,0,2026-12-15,429.3
 2026-12-14|intraday|GLENMARK,2026-12-14,intraday,GLENMARK,Healthcare,B,No fresh news | technical + sector,3106.1,3058.56,3201.18,,2953.9,closed,,,2026-12-15,,EXPIRED,,0,0,2026-12-15,3083.1
 2026-12-14|intraday|LT,2026-12-14,intraday,LT,Construction,B,No fresh news | technical + sector,4274.27,4238.17,4346.47,,4175.5,closed,,,2026-12-15,,EXPIRED,,0,0,2026-12-15,4261.0
@@ -85,13 +85,13 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-12-14|swing|M&M,2026-12-14,swing,M&M,Auto,B,No fresh news | technical + sector,3542.54,3373.95,3879.71,4048.3,3525.0,closed,,,2026-12-21,,EXPIRED,,0,0,2026-12-21,3484.6
 2026-12-16|intraday|BHEL,2026-12-16,intraday,BHEL,Cap Goods,B,No fresh news | technical + sector,449.35,442.79,462.46,,447.05,closed,2026-12-17,449.5,2026-12-17,455.7,EOD,0.95,0,1,2026-12-17,455.7
 2026-12-16|intraday|ETERNAL,2026-12-16,intraday,ETERNAL,Cons Services,B,Upgrade | Medium: Eternal Target Price Raised to Rs 500: Bli,414.36,409.37,424.36,,406.95,closed,,,2026-12-17,,EXPIRED,,0,0,2026-12-17,412.35
-2026-12-16|swing|BHEL,2026-12-16,swing,BHEL,Cap Goods,B,Order | Medium: BHEL Secures Its Largest-Ever Gas Turbine Ge,449.35,423.12,501.81,528.04,447.05,open,2026-12-17,449.5,,,,,0,7,2026-12-28,453.4
+2026-12-16|swing|BHEL,2026-12-16,swing,BHEL,Cap Goods,B,Order | Medium: BHEL Secures Its Largest-Ever Gas Turbine Ge,449.35,423.12,501.81,528.04,447.05,open,2026-12-17,449.5,,,,,0,8,2026-12-29,454.0
 2026-12-16|swing|ETERNAL,2026-12-16,swing,ETERNAL,Cons Services,B,Upgrade | Medium: Eternal Target Price Raised to Rs 500: Bli,414.36,399.6,443.89,458.66,406.95,closed,,,2026-12-23,,EXPIRED,,0,0,2026-12-23,410.5
-2026-12-16|swing|LUPIN,2026-12-16,swing,LUPIN,Healthcare,B,No fresh news | technical + sector,2163.16,2080.0,2329.48,2412.64,2151.0,open,2026-12-17,2163.16,,,,,0,7,2026-12-28,2110.4
+2026-12-16|swing|LUPIN,2026-12-16,swing,LUPIN,Healthcare,B,No fresh news | technical + sector,2163.16,2080.0,2329.48,2412.64,2151.0,open,2026-12-17,2163.16,,,,,0,8,2026-12-29,2122.8
 2026-12-16|swing|TORNTPHARM,2026-12-16,swing,TORNTPHARM,Healthcare,B,No fresh news | technical + sector,5262.76,5051.17,5685.93,5897.52,5184.5,closed,2026-12-18,5262.76,2026-12-22,5051.17,SL,-1.0,0,3,2026-12-22,5105.0
 2026-12-17|intraday|LUPIN,2026-12-17,intraday,LUPIN,Healthcare,B,No fresh news | technical + sector,2210.21,2186.81,2257.01,,2202.1,closed,2026-12-18,2210.21,2026-12-18,2257.01,T1,2.0,1,1,2026-12-18,2285.0
 2026-12-17|swing|SIEMENS,2026-12-17,swing,SIEMENS,Cap Goods,B,No fresh news | technical + sector,4068.46,3850.7,4503.99,4721.75,3807.0,closed,,,2026-12-24,,EXPIRED,,0,0,2026-12-24,3725.0
-2026-12-17|swing|ITC,2026-12-17,swing,ITC,FMCG,B,No fresh news | technical + sector,304.7,292.2,329.71,342.22,304.4,open,2026-12-18,304.7,,,,,0,6,2026-12-28,297.2
+2026-12-17|swing|ITC,2026-12-17,swing,ITC,FMCG,B,No fresh news | technical + sector,304.7,292.2,329.71,342.22,304.4,open,2026-12-18,304.7,,,,,0,7,2026-12-29,298.05
 2026-12-18|intraday|YESBANK,2026-12-18,intraday,YESBANK,Financials,A,Results | Medium: Yes Bank Q2FY27 results: Net profit rises ,18.79,18.55,19.27,,18.58,closed,2026-12-21,18.79,2026-12-21,18.55,SL,-1.0,0,1,2026-12-21,18.47
 2026-12-18|intraday|SUNPHARMA,2026-12-18,intraday,SUNPHARMA,Healthcare,B,No fresh news | technical + sector,2178.18,2153.8,2226.92,,2170.8,closed,2026-12-21,2178.18,2026-12-21,2160.0,EOD,-0.75,0,1,2026-12-21,2160.0
 2026-12-18|intraday|BOSCHLTD,2026-12-18,intraday,BOSCHLTD,Auto,B,Bonus | High: Updates. Bosch Limited has informed the Exchan,59159.1,58516.33,60444.63,,59100.0,closed,2026-12-21,59300.0,2026-12-21,58516.33,SL,-1.22,0,1,2026-12-21,56600.0
@@ -105,18 +105,22 @@ id,pick_date,kind,sym,sec,conv,trig,entry,sl,t1,t2,ref_close,status,fill_date,fi
 2026-12-21|intraday|LUPIN,2026-12-21,intraday,LUPIN,Healthcare,A,Approval | Medium: Press Release. Lupin Limited has informed,2287.28,2262.16,2337.53,,,closed,,,2026-12-22,,EXPIRED,,0,0,2026-12-22,2145.0
 2026-12-21|intraday|BIOCON,2026-12-21,intraday,BIOCON,Healthcare,B,No fresh news | technical + sector,436.84,431.54,447.43,,,closed,2026-12-22,436.84,2026-12-22,432.2,EOD,-0.88,0,1,2026-12-22,432.2
 2026-12-21|intraday|ABB,2026-12-21,intraday,ABB,Cap Goods,B,Order | Medium: ABB wins ₹271 crore Indian Railways order fo,7622.11,7529.11,7808.13,,7535.0,closed,,,2026-12-22,,EXPIRED,,0,0,2026-12-22,7509.5
-2026-12-21|swing|BOSCHLTD,2026-12-21,swing,BOSCHLTD,Auto,B,Bonus | High: Updates. Bosch Limited has informed the Exchan,59409.35,56566.94,65094.18,67936.59,56600.0,pending,,,,,,,0,0,2026-12-28,2765.0
-2026-12-21|swing|MRF,2026-12-21,swing,MRF,Auto,B,No fresh news | technical + sector,132632.5,129390.0,139117.5,142360.0,,pending,,,,,,,0,0,2026-12-24,130485.0
-2026-12-21|swing|APOLLOHOSP,2026-12-21,swing,APOLLOHOSP,Healthcare,B,No fresh news | technical + sector,9685.68,9451.0,10155.03,10389.7,9596.0,pending,,,,,,,0,0,2026-12-24,9457.5
+2026-12-21|swing|BOSCHLTD,2026-12-21,swing,BOSCHLTD,Auto,B,Bonus | High: Updates. Bosch Limited has informed the Exchan,59409.35,56566.94,65094.18,67936.59,56600.0,closed,,,2026-12-29,,EXPIRED,,0,0,2026-12-29,2800.0
+2026-12-21|swing|MRF,2026-12-21,swing,MRF,Auto,B,No fresh news | technical + sector,132632.5,129390.0,139117.5,142360.0,,pending,,,,,,,0,0,2026-12-28,131390.0
+2026-12-21|swing|APOLLOHOSP,2026-12-21,swing,APOLLOHOSP,Healthcare,B,No fresh news | technical + sector,9685.68,9451.0,10155.03,10389.7,9596.0,pending,,,,,,,0,0,2026-12-28,9483.5
 2026-12-23|intraday|PHOENIXLTD,2026-12-23,intraday,PHOENIXLTD,Realty,B,No fresh news | technical + sector,2320.32,2280.78,2399.39,,2300.0,closed,,,2026-12-24,,EXPIRED,,0,0,2026-12-24,2296.9
-2026-12-23|swing|MAXHEALTH,2026-12-23,swing,MAXHEALTH,Healthcare,B,No fresh news | technical + sector,1135.43,1098.9,1208.5,1245.04,1109.0,pending,,,,,,,0,0,2026-12-28,1120.4
+2026-12-23|swing|MAXHEALTH,2026-12-23,swing,MAXHEALTH,Healthcare,B,No fresh news | technical + sector,1135.43,1098.9,1208.5,1245.04,1109.0,pending,,,,,,,0,0,2026-12-29,1108.9
 2026-12-23|swing|AUROPHARMA,2026-12-23,swing,AUROPHARMA,Healthcare,B,No fresh news | technical + sector,1959.96,1872.72,2134.43,2221.66,1938.0,pending,,,,,,,0,0,2026-12-28,1931.1
 2026-12-24|intraday|BSE,2026-12-24,intraday,BSE,Financials,B,Split | Medium: Rajvi Logitrade Limited (BSE:511185) Approve,4337.03,4274.62,4461.86,,4251.0,closed,,,2026-12-28,,EXPIRED,,0,0,2026-12-28,4222.5
 2026-12-24|intraday|BEL,2026-12-24,intraday,BEL,Cap Goods,B,"Order | Medium: BEL bags fresh orders worth ₹1,035 crore sin",426.93,422.3,436.18,,412.4,closed,,,2026-12-28,,EXPIRED,,0,0,2026-12-28,413.8
 2026-12-24|intraday|HAL,2026-12-24,intraday,HAL,Cap Goods,B,"Split | Medium: HAL Stock Split: 1:2 Ratio, 29 Sep 2023 Reco",5781.78,5708.81,5927.72,,5678.0,closed,,,2026-12-28,,EXPIRED,,0,0,2026-12-28,5645.0
-2026-12-24|swing|BSE,2026-12-24,swing,BSE,Financials,B,Split | Medium: Rajvi Logitrade Limited (BSE:511185) Approve,4337.03,4087.38,4836.34,5086.0,4251.0,pending,,,,,,,0,0,2026-12-28,4222.5
-2026-12-24|swing|LAURUSLABS,2026-12-24,swing,LAURUSLABS,Healthcare,B,"Upgrade | Medium: Laurus Labs Shares Rally 5%: Upgrade, Targ",2934.23,2762.47,3277.75,3449.5,2916.0,pending,,,,,,,0,0,2026-12-28,2840.0
-2026-12-24|swing|INDUSINDBK,2026-12-24,swing,INDUSINDBK,Financials,B,No fresh news | technical + sector,1030.68,972.36,1147.32,1205.63,1015.2,pending,,,,,,,0,0,,
-2026-12-24|intraday|BAJFINANCE,2026-12-24,intraday,BAJFINANCE,Financials,B,Results | Medium: Bajaj Finance Q2FY27 Results: Net profit u,1086.99,1072.95,1115.05,,1075.0,pending,,,,,,,0,0,,
+2026-12-24|swing|BSE,2026-12-24,swing,BSE,Financials,B,Split | Medium: Rajvi Logitrade Limited (BSE:511185) Approve,4337.03,4087.38,4836.34,5086.0,4251.0,pending,,,,,,,0,0,2026-12-29,4232.7
+2026-12-24|swing|LAURUSLABS,2026-12-24,swing,LAURUSLABS,Healthcare,B,"Upgrade | Medium: Laurus Labs Shares Rally 5%: Upgrade, Targ",2934.23,2762.47,3277.75,3449.5,2916.0,pending,,,,,,,0,0,2026-12-29,2871.7
+2026-12-24|swing|INDUSINDBK,2026-12-24,swing,INDUSINDBK,Financials,B,No fresh news | technical + sector,1030.68,972.36,1147.32,1205.63,1015.2,pending,,,,,,,0,0,2026-12-29,988.0
+2026-12-24|intraday|BAJFINANCE,2026-12-24,intraday,BAJFINANCE,Financials,B,Results | Medium: Bajaj Finance Q2FY27 Results: Net profit u,1086.99,1072.95,1115.05,,1075.0,closed,2026-12-28,1086.99,2026-12-28,1089.7,EOD,0.19,0,1,2026-12-28,1089.7
 2026-12-24|intraday|IOC,2026-12-24,intraday,IOC,Oil & Gas,B,"Split | Medium: Dividends, buyback & stock split alert: Indi",147.04,145.59,149.93,,146.69,closed,2026-12-28,147.04,2026-12-28,146.98,EOD,-0.04,0,1,2026-12-28,146.98
-2026-12-24|swing|IOC,2026-12-24,swing,IOC,Oil & Gas,B,"Split | Medium: Dividends, buyback & stock split alert: Indi",147.04,141.9,157.31,162.45,146.69,open,2026-12-28,147.04,,,,,0,1,2026-12-28,146.98
+2026-12-24|swing|IOC,2026-12-24,swing,IOC,Oil & Gas,B,"Split | Medium: Dividends, buyback & stock split alert: Indi",147.04,141.9,157.31,162.45,146.69,open,2026-12-28,147.04,,,,,0,2,2026-12-29,147.0
+2026-12-29|intraday|DIVISLAB,2026-12-29,intraday,DIVISLAB,Healthcare,B,No fresh news | technical + sector,13293.28,13145.18,13589.47,,13253.0,pending,,,,,,,0,0,,
+2026-12-29|intraday|BOSCHLTD,2026-12-29,intraday,BOSCHLTD,Auto,B,Order | Medium: Updates. Bosch Limited has informed the Exch,2882.88,2817.57,3013.49,,2800.0,pending,,,,,,,0,0,,
+2026-12-29|intraday|SOLARINDS,2026-12-29,intraday,SOLARINDS,Chemicals,B,Order | Medium: Bagging/Receiving of orders/contracts. Solar,19699.68,19431.07,20236.91,,,pending,,,,,,,0,0,,
+2026-12-29|swing|MOTILALOFS,2026-12-29,swing,MOTILALOFS,Financials,B,No fresh news | technical + sector,1328.63,1268.6,1448.68,1508.71,1325.0,pending,,,,,,,0,0,,
